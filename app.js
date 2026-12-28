@@ -174,9 +174,9 @@ function drawVis(){const e=$('#vis');if(!e||!seen)return;const n=`<bdi>${esc(see
 function visitors(){
  if(!LIVE||!navigator.onLine)return;
  fetch(GC+'/counter/'+encodeURIComponent(GP)+'.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.count&&j.count!=='0'){seen=String(j.count);drawVis()}}).catch(()=>{});
- try{if(localStorage.getItem('qfiqh-counted'))return;localStorage.setItem('qfiqh-try','1');localStorage.removeItem('qfiqh-try')}catch(e){return}
+ try{if(localStorage.getItem('qfiqh-counted')||navigator.webdriver)return;localStorage.setItem('qfiqh-try','1');localStorage.removeItem('qfiqh-try')}catch(e){return}
  window.goatcounter={no_onload:true};const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter=GC+'/count';
- g.onload=()=>{try{const w=window.goatcounter;if(w.filter&&w.filter())return;w.count({path:GP,title:'Al-Quduri compendium: visitors'});localStorage.setItem('qfiqh-counted','1')}catch(e){}};
+ g.onload=()=>{try{const w=window.goatcounter;if(w.filter&&w.filter())return;w.count({path:GP,title:'Al-Quduri compendium: visitors',no_session:true});localStorage.setItem('qfiqh-counted','1')}catch(e){}};
  document.head.append(g);
 }
 // install and offline copy
