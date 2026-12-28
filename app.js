@@ -330,9 +330,10 @@ async function show(w,v,push){
 const hideLane=()=>{sheet.hidden=true;hist=[];document.body.classList.remove('sh');document.querySelectorAll('.w.on').forEach(x=>x.classList.remove('on'))};
 document.addEventListener('click',e=>{
  const x=e.target.closest('[data-x]');if(x){if(x.dataset.x==='close')hideLane();else{hist.pop();const h=hist.at(-1);show(h[0],h[1],null)}return}
- const w=e.target.closest('.w');if(!w||String(getSelection()).trim())return;
+ const w=e.target.closest('.w');if(!w&&!sheet.hidden&&!e.composedPath().includes(sheet)){hideLane();return}
+ if(!w||String(getSelection()).trim())return;
  const inn=w.closest('#sheet');if(!inn){hist=[];document.querySelectorAll('.w.on').forEach(x=>x.classList.remove('on'));w.classList.add('on')}
- show(w.textContent,undefined).then(()=>{if(inn||innerWidth>640)return;const b=w.getBoundingClientRect(),s=sheet.getBoundingClientRect().top;if(b.bottom>s-12){const by=b.bottom-s+70,l=w.closest('.leaf');(l||window).scrollBy({top:by,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
+ show(w.textContent,undefined);
 });
 function lanePage(){
  drawNav('lane');
