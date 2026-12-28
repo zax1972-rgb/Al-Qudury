@@ -312,3 +312,5 @@ main .cta.tst{margin:14px 0 0}.cta.tst small{background:#1d2b1022;border-radius:
  .tbs .cta,.tbs .btn{flex:1 1 100%;justify-content:center}.vd .cta{flex:1 1 100%;justify-content:center}
 }
 .qp{appearance:none;-webkit-appearance:none;border:0;border-radius:4px;overflow:hidden;background:var(--rule)}.qp::-webkit-progress-bar{background:var(--rule)}.qp::-webkit-progress-value{background:var(--gold)}.qp::-moz-progress-bar{background:var(--gold)}
+/* visitor counter */
+#vis{margin:30px 0 6px;text-align:center;color:var(--soft);font-weight:600}
