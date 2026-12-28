@@ -8,6 +8,7 @@ The short summaries were written by an AI, Claude, from the linked passages. The
 - `rulings/`: every ruling in the book's own words, chapter by chapter
 - `book/`: the full Arabic text, page by page
 - `lane/`: Lane's Lexicon by root, and `words.json`, which links each word of the book to its entry. The links were made by a program and some open a neighbouring entry.
+- `sw.js`, `manifest.webmanifest`, `icon-*.png`: installing the site and using it offline
 - `index.html`, `style.css`, `app.js`, `fonts/`: the website
 
 Text: al-Maktabah al-Shamilah through the [OpenITI corpus](https://github.com/OpenITI), CC BY-NC-SA 4.0 (non-commercial), with 547 typing mistakes corrected. Scans: [Internet Archive](https://archive.org/details/Mukhtasar-Al-Quduri). Lane's text: the GPL-licensed Mujamalat dictionary data. Daleel: taken from the [al-Hidayah compendium](https://zax1972-rgb.github.io/Al-Hidaayah/). Page numbers for Tahir Mahmood Kiani's English translation are approximate, and none of the translation is copied here.

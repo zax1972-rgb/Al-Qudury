@@ -279,3 +279,8 @@ mark{background:var(--hl);color:inherit;border-radius:3px}
 @media print{#sheet{display:none}}
 @media (max-width:640px){:is(main,#cl,#body)>h2{flex-wrap:wrap;gap:0 14px}:is(main,#cl,#body)>h2>*{min-width:0}:is(main,#cl,#body)>h2>:nth-child(2){flex:1 1 auto}:is(main,#cl,#body)>h2 [lang=ar]{font-size:1.35rem}}
 @media (max-width:640px){:is(main,#cl,#body)>h2>:nth-child(2){flex-wrap:nowrap;max-width:100%}:is(main,#cl,#body)>h2>:nth-child(2):after{min-width:0}}
+/* install button */
+#off{margin-top:14px}#off .cta{background:none;color:var(--gold);border:2px solid var(--gold);margin:0}#off .cta:hover{background:#ffffff1a}
+#off p{margin:8px auto 0;max-width:46ch;color:#dbe4f0;font-size:.95rem}#off p[lang=ar]{text-align:center;font-size:1.12rem}
+#off .okk{display:flex;justify-content:center;align-items:center;gap:8px;color:var(--gold);margin-bottom:10px}
+#off progress{width:min(320px,90%);height:12px;margin-top:8px;accent-color:var(--gold)}
