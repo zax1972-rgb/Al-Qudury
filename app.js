@@ -173,10 +173,12 @@ let seen='';
 function drawVis(){const e=$('#vis');if(!e||!seen)return;const n=`<bdi>${esc(seen)}</bdi>`,l=`<span${L()}>${t(seen==='1'?'vis1':'vis')}</span>`;e.innerHTML='<span aria-hidden="true">👁️</span> '+(ar()?`${l}: ${n}`:`${n} ${l}`);e.hidden=false}
 function visitors(){
  if(!LIVE||!navigator.onLine)return;
- fetch(GC+'/counter/'+encodeURIComponent(GP)+'.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.count&&j.count!=='0'){seen=String(j.count);drawVis()}}).catch(()=>{});
+ // GoatCounter keeps each answer for hours, so the start date (always before the site opened) changes every half hour to get a fresh one
+ const from=new Date(Date.UTC(2026,11,20)-Math.floor(Date.now()/18e5)%48*864e5).toISOString().slice(0,10),mine=()=>{try{return localStorage.getItem('qfiqh-counted')}catch(e){}};
+ fetch(GC+'/counter/'+encodeURIComponent(GP)+'.json?start='+from).then(r=>r.ok?r.json():null).then(j=>{const n=j&&j.count&&j.count!=='0'?String(j.count):mine()?'1':'';if(n){seen=n;drawVis()}}).catch(()=>{});
  try{if(localStorage.getItem('qfiqh-counted')||navigator.webdriver)return;localStorage.setItem('qfiqh-try','1');localStorage.removeItem('qfiqh-try')}catch(e){return}
  window.goatcounter={no_onload:true};const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter=GC+'/count';
- g.onload=()=>{try{const w=window.goatcounter;if(w.filter&&w.filter())return;w.count({path:GP,title:'Al-Quduri compendium: visitors',no_session:true});localStorage.setItem('qfiqh-counted','1')}catch(e){}};
+ g.onload=()=>{try{const w=window.goatcounter;if(w.filter&&w.filter())return;w.count({path:GP,title:'Al-Quduri compendium: visitors',no_session:true});localStorage.setItem('qfiqh-counted','1');if(!seen){seen='1';drawVis()}}catch(e){}};
  document.head.append(g);
 }
 // install and offline copy
